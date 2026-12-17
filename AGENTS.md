@@ -12,13 +12,13 @@ renders, and shows the Reel for approval. Nothing posts without the user.
 
 ## Layout
 
-- `package/render.py` — frames, stills, MP4 encode
-- `package/make_audio.py` — procedural soundtrack, SFX, ducking
-- `package/PROMPT.md` — the one paste a beginner gives their Muse
-- `package/README.md` — instructions for that Muse, safety first
-- `package/config.sample.json` — synthetic sample, never ship its numbers
-- `package/fonts/` — bundled Noto Sans Black, SIL OFL 1.1
-- `dist/` — release zip, same files as `package/`
+- `package/render.py`: frames, stills, MP4 encode
+- `package/make_audio.py`: procedural soundtrack, SFX, ducking
+- `package/PROMPT.md`: the one paste a beginner gives their Muse
+- `package/README.md`: instructions for that Muse, safety first
+- `package/config.sample.json`: synthetic sample, never ship its numbers
+- `package/fonts/`: bundled Noto Sans Black, SIL OFL 1.1
+- `dist/`: release zip, same files as `package/`
 
 ## Safety rules
 
