@@ -11,6 +11,7 @@
   "footnote": null,
   "handle": "@example.maker",
   "identity": "THE WEEKEND MAKER",
+  "identity_evidence": "Peak June + market days all year",
   "monthly_counts": [
     6,
     9,
@@ -34,11 +35,22 @@
     "18 posts"
   ],
   "qr_url": "https://muse.ai/",
+  "share_pack": {
+    "add_yours": "Add yours: your 2026 Wrapped",
+    "bio_link": "https://muse.ai/",
+    "caption": "My 2026, wrapped. Comment REWIND and I will send the recipe. #YearInReview #InstagramWrapped",
+    "rewind_dm": "Make yours: https://muse.ai/"
+  },
+  "surprise_stat": {
+    "evidence": "Longest run of story days in sample data",
+    "label": "posting streak",
+    "value": "9-day"
+  },
   "top_moments": [
     {
       "media": "media/moment-1.mp4",
       "month": "JUN",
-      "sub": "27 stories — peak month",
+      "sub": "27 stories \u2014 peak month",
       "title": "Market day sellout"
     },
     {

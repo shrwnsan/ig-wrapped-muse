@@ -1,4 +1,4 @@
-# IG Wrapped Reel package v1.0.3 — instructions for the Muse agent
+# IG Wrapped Reel package v1.0.4 — instructions for the Muse agent
 
 You are the user's Muse. Your human pasted one prompt; everything below is
 your job. Do not ask them to install, edit, or debug anything. Show them the
@@ -55,17 +55,27 @@ You are about to run a script someone else published. Behave accordingly:
    own adoption as a top moment makes the Wrapped feel like an ad for
    itself — the moments are the user's year, not yours.
 2. **Write `config.json`** next to the scripts, following `config.sample.json`:
-   - `identity`: 2–4 word all-caps label for their year ("THE WEEKEND
-     MAKER" style). Propose it; it's the one creative call worth a quick
-     human check if unsure.
+   - `identity`: 2–4 word all-caps label derived from at least two
+     independent signals in their own data. `identity_evidence`: one
+     short line proving it, shown at approval and as a card subline.
+     User can rename without re-pull. No inferred sensitive traits,
+     relationships, or locations not explicit in posts.
+   - `surprise_stat`: {value, label, evidence}, one stat only their
+     data could produce (streak, comeback ratio, most-used caption
+     word, after-midnight share, first-vs-last growth). Show derivation
+     at approval. Omit if unsupported; never invent.
    - `closing_lines`: two short lines, second one is the punchline, biggest
      type on screen. Keep each ≤ ~26 characters.
    - `top_moments[].media`: path to clip (mp4/mov/webm) or photo, or `null`.
      `null` renders a designed gradient placeholder — acceptable, but real
      media is the whole point; exhaust real options first.
-   - `avatar`: path to the user's approved Muse avatar image or idle-loop
-     video if one exists, else `null` (orb fallback). Never free-generate a
-     character to fill this slot.
+   - `avatar`: own animated avatar preferred (transparent WebM/GIF,
+     alpha preserved, medallion every scene except a moment that is the
+     avatar itself), static next, `null` orb fallback last. Never
+     generate a character. Loud warning on alpha loss or missing
+     avatar: fix the cause, do not ship fallback silently.
+   - `share_pack`: {caption, add_yours, rewind_dm, bio_link} ready-to-
+     paste text; renderer writes it plus QR cards with --share-pack.
    - `accent`: hex color for peak bar/badges. `qr_url`: where the end-card QR
      points (the recipe page). `footer`: leave `null` for a publish render.
    - Long handles/titles auto-shrink; still keep titles ≤ ~30 characters.
@@ -85,9 +95,14 @@ You are about to run a script someone else published. Behave accordingly:
    first. If you ever see a font-fallback warning, the bundled file is
    missing or corrupt — restore it and re-render; do not ship thinner
    fallback type.
-5. **Show the human** the Reel + stills + a caption draft in their voice.
-   Post only on their explicit say-so, to the account they name. Confirm the
-   bio link the end card points to ("Tap the link in bio") is actually set,
+5. **Share pack:** after Reel approval run
+   `python3 render.py config.json --share-pack share-pack/` and give the
+   human caption (their voice, max 5 hashtags, AI-label reminder),
+   Story Add Yours copy, REWIND comment + DM reply, QR Story/square
+   cards, bio-link line. Nothing posts/sends without approval.
+6. **Show the human** the Reel + stills + share pack. Two approvals
+   total: numbers/Top 3, then final Reel.
+   Post only on their explicit say-so, to the account they name. Confirm the bio link the end card points to ("Tap the link in bio") is actually set,
    and scan-test the QR from the rendered end frame before posting.
 
 ## Failure modes worth knowing

@@ -41,7 +41,19 @@ def validate_config(cfg):
             return
         if not isinstance(v,str) or len(v)>cap: raise SystemExit(f'config {k} must be a string <={cap} chars')
     for k in ('handle','identity'): txt(k,True,80)
-    for k in ('total_label','footer','footnote','accent'): txt(k,False,200)
+    for k in ('total_label','footer','footnote','accent','identity_evidence'): txt(k,False,200)
+    ss=cfg.get('surprise_stat')
+    if ss is not None:
+        if not isinstance(ss,dict): raise SystemExit('config surprise_stat must be an object or null')
+        for k in ('value','label','evidence'):
+            if ss.get(k) is not None and (not isinstance(ss[k],str) or len(ss[k])>160):
+                raise SystemExit(f'config surprise_stat.{k} must be a short string')
+    sp=cfg.get('share_pack')
+    if sp is not None:
+        if not isinstance(sp,dict): raise SystemExit('config share_pack must be an object or null')
+        for k in ('caption','add_yours','rewind_dm','bio_link'):
+            if sp.get(k) is not None and (not isinstance(sp[k],str) or len(sp[k])>2000):
+                raise SystemExit(f'config share_pack.{k} must be a string <=2000 chars')
     txt('qr_url',False,2048)
     if cfg.get('qr_url') and not cfg['qr_url'].startswith('https://'):
         raise SystemExit('config qr_url must start with https://')
@@ -343,6 +355,34 @@ def qr_card(url):
             card.alpha_composite(t, ((376-t.size[0])//2, 52+j*104))
     return card
 
+def write_share_pack(cfg, outdir):
+    """Ready-to-paste share pack: text file + QR cards. Posts nothing."""
+    os.makedirs(outdir, exist_ok=True)
+    sp = cfg.get('share_pack') or {}
+    url = cfg.get('qr_url', 'https://muse.ai/')
+    lines = [f"{cfg.get('handle','')} {cfg.get('year',2026)} Wrapped — share pack",
+             'Nothing here posts or sends itself. Approve each piece first.', '',
+             'CAPTION', sp.get('caption') or '(agent: draft in the user voice, max 5 hashtags)',
+             'Reminder: add Instagram AI label if the Reel needs one.', '',
+             'STORY ADD YOURS', sp.get('add_yours') or 'Add yours: your 2026 Wrapped', '',
+             'COMMENT KEYWORD: REWIND', 'DM reply:', sp.get('rewind_dm') or url, '',
+             'BIO LINK (set before posting)', sp.get('bio_link') or url, '',
+             'QR cards: qr-story.png (1080x1920), qr-square.png (1080x1080)']
+    with open(os.path.join(outdir, 'share-pack.txt'), 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(lines) + '\n')
+    for name, (w, h) in [('qr-story.png', (1080, 1920)), ('qr-square.png', (1080, 1080))]:
+        im = (bg(2.0).resize((w, h)) if (w, h) != (W, H) else bg(2.0)).convert('RGBA')
+        title = text_sprite('GET YOURS WITH MUSE', 72 if h > w else 64, max_w=w-128)
+        im.alpha_composite(title, (64, 96))
+        sub = text_sprite(cfg.get('identity', ''), 44, max_w=w-128)
+        im.alpha_composite(sub, (64, 196))
+        qr = qr_card(url).resize((640, 640), Image.NEAREST)
+        im.alpha_composite(qr, ((w-640)//2, (h-640)//2))
+        foot = text_sprite('Scan on another screen', 40, max_w=w-128)
+        im.alpha_composite(foot, (64, h-140))
+        im.convert('RGB').save(os.path.join(outdir, name))
+    print('share pack ->', outdir)
+
 # ---------- scenes
 class Reel:
     def __init__(self, cfg, tmp):
@@ -367,6 +407,9 @@ class Reel:
         slide_in(im, text_sprite(f'{self.year} WRAPPED', 76, max_w=950), 64, 80,
                  seg(t, 0, .45), dx=-560)
         paste_pop(im, sticker(c['identity'], 58), 64, 192, seg(t, .25, .75), rot=-6)
+        if c.get('identity_evidence'):
+            slide_in(im, text_sprite(c['identity_evidence'], 36, max_w=950), 64, 318,
+                     seg(t, .6, 1.0), dy=40)
         total = int(c['total'])
         k = seg(t, .45, 1.7); n = int(round(total*ease_out(k)))
         pop = 1 + .06*math.sin(clamp(seg(t, 1.7, 2.1))*math.pi) if t > 1.7 else 1
@@ -380,6 +423,10 @@ class Reel:
         for j, p in enumerate(c.get('pills', [])[:2]):
             paste_pop(im, pill(p), 64, 946+j*108, seg(t, 1.5+j*.25, 1.95+j*.25),
                       rot=5 if j == 0 else -5)
+        ss = c.get('surprise_stat') or {}
+        if ss.get('value') and ss.get('label'):
+            paste_pop(im, pill(f"{ss['value']} {ss['label']}", 40), 64, 1162,
+                      seg(t, 2.0, 2.45), rot=-3)
         self.avatar.paste(im, t, 540, 790, 1520, k=seg(t, 1.85, 2.4), offset=0.6, bob_amp=6)
         lines = c.get('closing_lines', ['', ''])
         slide_in(im, text_sprite(lines[0], 72, max_w=950), 64, 1568, seg(t, 2.5, 2.95), dy=80)
@@ -495,6 +542,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('config'); ap.add_argument('-o', '--out', default='wrapped-reel.mp4')
     ap.add_argument('--stills', help='directory: write 6 contact stills instead of video')
+    ap.add_argument('--share-pack', help='directory: also write share-pack.txt + QR cards')
     a = ap.parse_args()
     if not regular_file(a.config, 1_000_000): raise SystemExit('config must be a regular file <=1MB')
     if not a.stills and not a.out.lower().endswith('.mp4'): raise SystemExit('output must end in .mp4')
@@ -507,6 +555,7 @@ def main():
         if m.get('media') and not os.path.isabs(m['media']):
             m['media'] = os.path.join(base, m['media'])
     FONT = find_font(cfg)
+    if a.share_pack: write_share_pack(cfg, a.share_pack)
     with tempfile.TemporaryDirectory(prefix='ig-wrapped-') as tmp:
         reel = Reel(cfg, tmp)
         if a.stills:

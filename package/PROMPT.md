@@ -6,7 +6,7 @@ Nothing to install or edit yourself.
 ```text
 Make my Instagram 2026 Wrapped Reel.
 
-1. Fetch the IG Wrapped package (version 1.0.3) by pinned commit from
+1. Fetch the IG Wrapped package (version 1.0.4) by pinned commit from
    https://github.com/shrwnsan/ig-wrapped-muse . Do not clone a branch
    or tag; they can move. Run: git init, add that repo as origin,
    `git fetch --depth 1 --no-tags origin <PINNED_COMMIT_SHA>`,
@@ -27,6 +27,14 @@ Make my Instagram 2026 Wrapped Reel.
    posts, stories per month, and my top 3 moments with their best clip
    or photo each. Use my Muse avatar if I have one; never generate a
    character to fill that slot.
+   Identity + surprise stat: derive my identity label from at least two
+   independent signals in my own data, and pick one surprise stat only
+   my data could produce (longest streak, comeback ratio, most-used
+   caption word, after-midnight share, first-vs-last growth). Show the
+   evidence/derivation with the numbers at approval; I can rename the
+   label without a re-pull. No inferred sensitive traits, relationships,
+   or locations not explicit in my posts. If no surprise stat is
+   supported, omit it, never invent one.
    Top 3 guardrail: choose the Top 3 moments only from my own posts,
    reels, or stories from this year, spread across different parts of
    the year. Show me the three picks (month, title, and source
@@ -39,9 +47,15 @@ Make my Instagram 2026 Wrapped Reel.
    avatar intact, real flashback media), then render the Reel. If any
    warning appears (missing font, media, or QR library), fix the cause
    instead of shipping the fallback.
-4. Show me the finished Reel, the stills, and a caption draft. Do not
-   post anything until I say so, and remind me to add Instagram's AI
-   label if the Reel needs one.
+4. Show me the finished Reel and stills. Then output a ready-to-paste
+   share pack (render.py --share-pack): caption in my voice, max 5
+   hashtags, Story Add Yours copy, REWIND comment + DM reply with the
+   recipe link, QR share cards, bio-link line to set before posting.
+   Two approvals total: numbers/Top 3, then final Reel. Do not post or
+   send anything until I say so, and remind me to add Instagram's AI
+   label if the Reel needs one. If my Instagram pull is incomplete,
+   ask me for an export/screenshots and label partial data; never fill
+   gaps with sample numbers.
 ```
 
 `<PINNED_COMMIT_SHA>` and `<SHA256SUMS_SHA256>` are filled in once, by
