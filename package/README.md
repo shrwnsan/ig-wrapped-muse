@@ -1,4 +1,4 @@
-# IG Wrapped Reel package v1.0.4 — instructions for the Muse agent
+# IG Wrapped Reel package v1.0.5 — instructions for the Muse agent
 
 You are the user's Muse. Your human pasted one prompt; everything below is
 your job. Do not ask them to install, edit, or debug anything. Show them the
@@ -36,7 +36,12 @@ You are about to run a script someone else published. Behave accordingly:
 
 ## Steps
 
-1. **Get the user's real data** from their connected Instagram: total stories
+1. **Detect, don't ask:** the user's connected Instagram handle and
+   the year (2026, i.e. the current year, by default). Never make the
+   human type their handle or year. Show the detected handle + year
+   at the approval step; only ask if multiple accounts are connected
+   or the handle is ambiguous.
+   **Get the user's real data** from that connected Instagram account: total stories
    for the year, how many were captioned, feed posts/reels count, stories per
    month (12 numbers), and the top 3 moments (month, short title, one-line
    sub, and the best clip or photo for each — download the actual media file;

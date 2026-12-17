@@ -9,7 +9,8 @@ Procedural soundtrack/SFX, no samples. Avatar is an input slot only.
 ## Use it
 
 Copy the one-paste prompt in [`package/PROMPT.md`](package/PROMPT.md),
-paste it into your Muse, approve your numbers and Top 3, approve
+paste it into your Muse (it detects your connected handle and
+uses 2026 by default; you type neither), approve your numbers and Top 3, approve
 the Reel. Nothing to install or edit yourself.
 
 ## Verify before running
@@ -48,8 +49,8 @@ write the Reel. If a copy does anything else, do not run it.
 ## Layout
 
 - `package/` — renderer, agent instructions, sample config, font
-- `dist/ig-wrapped-package-v1.0.4.zip` — same package, convenience
-  download only (also attached to the v1.0.4 release). Canonical
+- `dist/ig-wrapped-package-v1.0.5.zip` — same package, convenience
+  download only (also attached to the v1.0.5 release). Canonical
   fetch is the pinned commit above, not the zip: no archive extraction,
   so no zip-slip or symlink extraction risk.
 

@@ -4,9 +4,13 @@ Copy the block below, paste it into your Muse, approve what it shows you.
 Nothing to install or edit yourself.
 
 ```text
-Make my Instagram 2026 Wrapped Reel.
+Make my Instagram Wrapped Reel. Do not ask me for my handle or the
+year: detect my connected Instagram handle yourself and use 2026
+(the current year) by default. Show me the handle and year you
+detected at the approval step; only ask me if I have multiple
+connected accounts or the handle is ambiguous.
 
-1. Fetch the IG Wrapped package (version 1.0.4) by pinned commit from
+1. Fetch the IG Wrapped package (version 1.0.5) by pinned commit from
    https://github.com/shrwnsan/ig-wrapped-muse . Do not clone a branch
    or tag; they can move. Run: git init, add that repo as origin,
    `git fetch --depth 1 --no-tags origin <PINNED_COMMIT_SHA>`,
@@ -23,7 +27,7 @@ Make my Instagram 2026 Wrapped Reel.
    run code you have not reviewed; if the scripts do anything beyond
    reading my config/media and writing the Reel (network calls, reads
    or writes elsewhere), stop and tell me.
-2. Pull my 2026 Instagram data yourself: total stories, captioned count,
+2. Pull my Instagram data for that handle and year yourself: total stories, captioned count,
    posts, stories per month, and my top 3 moments with their best clip
    or photo each. Use my Muse avatar if I have one; never generate a
    character to fill that slot.
