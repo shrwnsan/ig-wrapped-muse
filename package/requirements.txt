@@ -1,0 +1,4 @@
+# Pinned to versions the renderer was verified with. Install into a venv.
+Pillow==11.3.0
+numpy==2.2.6
+qrcode[pil]==8.2

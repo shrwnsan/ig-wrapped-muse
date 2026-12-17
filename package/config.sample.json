@@ -1,0 +1,60 @@
+{
+  "_comment": "SYNTHETIC SAMPLE DATA ONLY. Replace every value with the user's real Instagram data. Paths are relative to this file.",
+  "accent": "#FF6E5A",
+  "avatar": null,
+  "closing_lines": [
+    "Small batches.",
+    "Shared tables."
+  ],
+  "font_path": null,
+  "footer": null,
+  "footnote": null,
+  "handle": "@example.maker",
+  "identity": "THE WEEKEND MAKER",
+  "monthly_counts": [
+    6,
+    9,
+    12,
+    14,
+    18,
+    27,
+    21,
+    16,
+    13,
+    11,
+    9,
+    8
+  ],
+  "peak_lines": [
+    "June ran",
+    "the year."
+  ],
+  "pills": [
+    "92 captioned",
+    "18 posts"
+  ],
+  "qr_url": "https://muse.ai/",
+  "top_moments": [
+    {
+      "media": "media/moment-1.mp4",
+      "month": "JUN",
+      "sub": "27 stories — peak month",
+      "title": "Market day sellout"
+    },
+    {
+      "media": "media/moment-2.jpg",
+      "month": "SEP",
+      "sub": "the loud one",
+      "title": "Studio night market"
+    },
+    {
+      "media": null,
+      "month": "NOV",
+      "sub": "the plot twist",
+      "title": "First kiln of our own"
+    }
+  ],
+  "total": 164,
+  "total_label": "STORIES",
+  "year": 2026
+}
